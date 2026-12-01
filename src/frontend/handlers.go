@@ -18,6 +18,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"html"
 	"html/template"
 	"io"
 	"math/rand"
@@ -125,7 +126,7 @@ func promoMessage(code string) template.HTML {
 	if code == "" {
 		return ""
 	}
-	return template.HTML("Promo code <strong>" + code + "</strong> applied: 10% off your first order.")
+	return template.HTML("Promo code <strong>" + html.EscapeString(code) + "</strong> applied: 10% off your first order.")
 }
 
 func (plat *platformDetails) setPlatformDetails(env string) {
