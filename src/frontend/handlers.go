@@ -114,9 +114,18 @@ func (fe *frontendServer) homeHandler(w http.ResponseWriter, r *http.Request) {
 		"cart_size":     cartSize(cart),
 		"banner_color":  os.Getenv("BANNER_COLOR"), // illustrates canary deployments
 		"ad":            fe.chooseAd(r.Context(), []string{}, log),
+		"promo_message": promoMessage(r.URL.Query().Get("promo")),
 	})); err != nil {
 		log.Error(err)
 	}
+}
+
+// promoMessage builds the banner shown when a visitor arrives with a promo code (?promo=CODE).
+func promoMessage(code string) template.HTML {
+	if code == "" {
+		return ""
+	}
+	return template.HTML("Promo code <strong>" + code + "</strong> applied: 10% off your first order.")
 }
 
 func (plat *platformDetails) setPlatformDetails(env string) {

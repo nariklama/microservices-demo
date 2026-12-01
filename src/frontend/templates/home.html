@@ -24,6 +24,12 @@
 </div>
 <main role="main" class="home">
 
+  {{ with $.promo_message }}
+  <div class="alert alert-success text-center mb-0" role="status">{{ . }}</div>
+  {{ else }}
+  <div class="text-center py-2"><a href="{{ $.baseUrl }}/?promo=WELCOME10">New here? Use code WELCOME10 for 10% off</a></div>
+  {{ end }}
+
   <!-- The image at the top of the home page, displayed on smaller screens. -->
   <div class="home-mobile-hero-banner d-lg-none"></div>
 
