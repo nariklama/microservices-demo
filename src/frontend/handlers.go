@@ -125,7 +125,7 @@ func promoMessage(code string) template.HTML {
 	if code == "" {
 		return ""
 	}
-	return template.HTML("Promo code <strong>" + code + "</strong> applied: 10% off your first order.")
+	return template.HTML("Promo code <strong>" + template.HTMLEscapeString(code) + "</strong> applied: 10% off your first order.")
 }
 
 func (plat *platformDetails) setPlatformDetails(env string) {
@@ -518,9 +518,11 @@ func (fe *frontendServer) setCurrencyHandler(w http.ResponseWriter, r *http.Requ
 
 	if payload.Currency != "" {
 		http.SetCookie(w, &http.Cookie{
-			Name:   cookieCurrency,
-			Value:  payload.Currency,
-			MaxAge: cookieMaxAge,
+			Name:     cookieCurrency,
+			Value:    payload.Currency,
+			MaxAge:   cookieMaxAge,
+			HttpOnly: true,
+			SameSite: http.SameSiteLaxMode,
 		})
 	}
 	referer := r.Header.Get("referer")
